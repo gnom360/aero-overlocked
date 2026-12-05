@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GBG",
+    "BSB",
+    "GBG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "S": {
+      "item": "aero_overclocked:portable_steam_generator"
+    }
+  },
+  "result": {
+    "id": "aero_overclocked:backpack_steam_generator",
+    "count": 1
+  }
+}

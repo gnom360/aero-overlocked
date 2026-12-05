@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MM",
+    "MM"
+  ],
+  "key": {
+    "M": {
+      "item": "aero_overclocked:matter"
+    }
+  },
+  "result": {
+    "id": "aero_overclocked:matter_block",
+    "count": 1
+  }
+}
