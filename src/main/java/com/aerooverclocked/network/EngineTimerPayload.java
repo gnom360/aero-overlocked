@@ -24,15 +24,25 @@ public record EngineTimerPayload(
     public static final Type<EngineTimerPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(AeroOverclockedMod.MOD_ID, "engine_timer"));
 
-    public static final StreamCodec<FriendlyByteBuf, EngineTimerPayload> STREAM_CODEC = StreamCodec.composite(
-            BlockPos.STREAM_CODEC, EngineTimerPayload::pos,
-            ByteBufCodecs.VAR_INT, EngineTimerPayload::targetRpm,
-            ByteBufCodecs.BOOL, EngineTimerPayload::timerEnabled,
-            ByteBufCodecs.VAR_INT, EngineTimerPayload::startDelayTicks,
-            ByteBufCodecs.VAR_INT, EngineTimerPayload::runDurationTicks,
-            ByteBufCodecs.VAR_INT, EngineTimerPayload::pauseTicks,
-            ByteBufCodecs.BOOL, EngineTimerPayload::loop,
-            EngineTimerPayload::new
+   public static final StreamCodec<FriendlyByteBuf, EngineTimerPayload> STREAM_CODEC = StreamCodec.of(
+            (buf, p) -> {
+                buf.writeBlockPos(p.pos());
+                buf.writeVarInt(p.targetRpm());
+                buf.writeBoolean(p.timerEnabled());
+                buf.writeVarInt(p.startDelayTicks());
+                buf.writeVarInt(p.runDurationTicks());
+                buf.writeVarInt(p.pauseTicks());
+                buf.writeBoolean(p.loop());
+            },
+            buf -> new EngineTimerPayload(
+                    buf.readBlockPos(),
+                    buf.readVarInt(),
+                    buf.readBoolean(),
+                    buf.readVarInt(),
+                    buf.readVarInt(),
+                    buf.readVarInt(),
+                    buf.readBoolean()
+            )
     );
 
     @Override
