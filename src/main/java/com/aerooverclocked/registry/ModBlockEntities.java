@@ -15,13 +15,17 @@ public class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PortableSteamGeneratorBlockEntity>> PORTABLE_STEAM_GENERATOR =
             BLOCK_ENTITIES.register("portable_steam_generator", () ->
-                    BlockEntityType.Builder.of(PortableSteamGeneratorBlockEntity::new,
-                            ModBlocks.PORTABLE_STEAM_GENERATOR.get()).build(null));
+                    BlockEntityType.Builder.of(
+                            (pos, state) -> new PortableSteamGeneratorBlockEntity(ModBlockEntities.PORTABLE_STEAM_GENERATOR.get(), pos, state),
+                            ModBlocks.PORTABLE_STEAM_GENERATOR.get()
+                    ).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EngineeringTableBlockEntity>> ENGINEERING_TABLE =
             BLOCK_ENTITIES.register("engineering_table", () ->
-                    BlockEntityType.Builder.of(EngineeringTableBlockEntity::new,
-                            ModBlocks.ENGINEERING_TABLE.get()).build(null));
+                    BlockEntityType.Builder.of(
+                            (pos, state) -> new EngineeringTableBlockEntity(ModBlockEntities.ENGINEERING_TABLE.get(), pos, state),
+                            ModBlocks.ENGINEERING_TABLE.get()
+                    ).build(null));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
